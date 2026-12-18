@@ -134,7 +134,10 @@ flowchart TD
     REV -->|2x CHANGES_REQUESTED (P0/P1)| ESCALATE["Eskalasi ke bug-diagnose<br/>Deep Investigation &amp; RCA"]:::build
     ESCALATE --> DET_GATE
 
-    COMMIT --> DONE(["Selesai / Clean Working Tree"]):::gate
+    COMMIT --> PR_GATE{"Buat PR?"}
+    PR_GATE -->|Ya| CREATE_PR["create-pr<br/>Branch Guard + Preview Gate"]:::gate
+    PR_GATE -->|Tidak / Lokal| DONE(["Selesai / Clean Working Tree"]):::gate
+    CREATE_PR --> DONE
     DONE -.-> LOOP4["Loop 4: Capture Gotchas &amp; Agent-Memory"]:::context
 ```
 
@@ -382,6 +385,7 @@ to-requirements ──> to-tasks ───────────> implement �
 | `improve-architecture` | Audit coupling, modularitas, dan refactoring | `Analisis coupling antara modul auth dan payment.` | `standard` / `heavy` |
 | `code-review` | Review perubahan staged (multi-axis / fast-path) | `Review perubahan staged ini secara mendalam.` | Sesuai `triage.mjs` |
 | `git-commit` | Membuat commit aman dengan snapshot verification | `Siapkan commit dari perubahan yang sudah direview.` | `light` |
+| `create-pr` | Push branch & buat Pull Request dengan preview gate | `Buat PR untuk branch fitur ini ke main.` | `light` |
 | `merge-conflict` | Menyelesaikan konflik merge, rebase, atau cherry-pick | `Bantu resolve konflik git yang sedang aktif.` | `standard` |
 | `setup-workflow` | Gate inisialisasi context, Project mode, dan tracking | `Siapkan workflow dan context untuk project ini.` | `light` |
 | `project-migration` | Migrasi codebase atau arsitektur lama bertahap | `Bantu migrasi project dari Vue 2 ke Vue 3.` | `heavy` |
@@ -398,6 +402,7 @@ skills/dev/
 ├── ask-me/                # Entry point, klarifikasi kebutuhan & routing
 ├── bug-diagnose/          # Vertical repro harness & 6-phase RCA
 ├── code-review/           # Dual-axis review (Spec, Standards, Safety) & fast-path
+├── create-pr/             # Push branch & GitHub PR dengan branch guard & preview gate
 ├── git-commit/            # Commit safety gate, snapshot verification & Gitleaks
 ├── github-issue/          # Pengelolaan lifecycle issue GitHub terverifikasi
 ├── handoff/               # Dokumentasi konteks lintas sesi
@@ -434,6 +439,7 @@ skills/dev/
 - **Traceability Gate**: 100% Acceptance Criteria dan Functional Requirements wajib terpetakan ke dalam minimal satu task sebelum implementasi dimulai.
 - **Deterministic Check Gate**: Seluruh kode wajib lolos `checks.mjs` dan `cleanup-gate.mjs` sebelum masuk tahap `code-review`.
 - **Review Snapshot Reuse**: Hasil review menghasilkan snapshot atomic (`parents` + `tree`) yang diverifikasi ulang oleh `git-commit`, mencegah review berulang selama index tidak berubah.
+- **PR Gate (`create-pr`)**: Setelah `git-commit` (atau saat fitur selesai), `create-pr` menjalankan pre-flight checks (branch guard, clean working tree, commit ahead), redaksi secret, dan preview + confirmation gate (default Draft PR) sebelum `git push` dan `gh pr create`. Dapat juga dipakai standalone di luar workflow dev.
 - **Escape Hatch**: Jika terjadi 3 siklus gagal berturut-turut pada TDD atau debugging, agen wajib berhenti (*stop loop*), mencatat *Capture Failure Signal* ke context/gotchas, dan meminta arahan pengguna.
 
 ---

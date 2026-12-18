@@ -217,7 +217,7 @@ Changes: <file yang masuk commit>
 Validation: <hasil code review, conflict check, secret scan, dan verifikasi scope staging/approval bila dilakukan>
 Status: <complete | partial | blocked | cancelled>
 Risks/Limitations: <none atau daftar singkat>
-Next Step: <aksi yang disarankan, tanpa auto-push>
+Next Step: <aksi yang disarankan, misal `create-pr` jika di feature/fix branch dan fitur selesai; tanpa auto-push>
 ```
 
 ## Auto-Trigger Rules

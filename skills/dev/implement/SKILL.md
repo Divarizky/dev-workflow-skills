@@ -231,7 +231,7 @@ Changes: <file/artifact yang dibuat atau diubah; termasuk issue GitHub yang disi
 Validation: <test/check yang dijalankan atau alasan tidak ada>
 Status: <complete | partial | blocked | cancelled>
 Risks/Limitations: <none atau daftar singkat>
-Next Step: <aksi yang disarankan, tanpa auto-apply>
+Next Step: <aksi yang disarankan, misal `git-commit` lalu `create-pr` jika seluruh task fitur selesai (`task_done == task_count`) atau Express Lane; tanpa auto-apply>
 ```
 
 ### Side Quest — Code Smell

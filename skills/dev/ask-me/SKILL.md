@@ -53,6 +53,7 @@ Urutan prioritas:
 | "handoff", "compact sesi ini", "lanjut di sesi lain" | `handoff` |
 | "buat issue", "bikin issue github", "file bug report", "convert task ke issue" | `github-issue` (create) |
 | "tutup issue", "close issue", "update issue", "komentar issue", "selesaikan issue" | `github-issue` (comment / close) |
+| "buat PR", "bikin pull request", "open PR", "create pr" | `create-pr` |
 | "gua lagi di mana", "status", "lagi ngerjain apa" | `status` |
 | "coba explore", "test ide", "spike", "prototype", "ragu desain" | `prototype` (tanya: logic/state atau visual/layout?) |
 | Ambigu, >1 skill match | **General Grill** dulu |
