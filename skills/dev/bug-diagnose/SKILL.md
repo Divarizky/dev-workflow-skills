@@ -81,6 +81,8 @@ Persempit kandidat file yang bermasalah menggunakan `grep`/`find` atau sub-agent
 
 **Non-deterministic** (repro <100%): targetkan peningkatan **reproduction rate** — loop trigger, paralelkan, tambah stress, incremental complexity. Jangan mengekspos secret atau PII dalam log/probe; gunakan redaksi dan hapus instrumentation sementara sebelum selesai.
 
+**Build the Lever**: jika reproduksi atau verifikasi butuh lebih dari 3 langkah manual, buat skrip repro deterministik (satu perintah, exit code jelas pass/fail) dan simpan sebagai alat bantu test. Jangan mengulang langkah manual yang sama di tiap iterasi.
+
 **Bukan bug** (expected behavior, env/config mismatch): stop, jelaskan temuan ke user, dan tutup diagnosis dengan status yang sesuai.
 
 ## Phase 2 — Minimise
@@ -100,6 +102,10 @@ Tampilkan ranking ke user agar bisa di-re-rank berdasarkan konteks domain. Pada 
 ## Phase 4 — Instrument
 
 Tiap probe harus memetakan prediksi spesifik Phase 3. Ubah satu variabel per waktu. Diagnosis-only memakai debugger/REPL atau observasi yang sudah tersedia; penambahan log, probe, atau file test memerlukan konfirmasi write scope.
+
+**Attack the Premise:**
+- Jika **2+ fix** dengan asumsi yang sama gagal, berhenti menambah fix baru. Tulis asumsi kuncinya secara eksplisit, lalu uji asumsi itu langsung (probe/log/repro terpisah) sebelum menyusun fix berikutnya.
+- Fix baru hanya boleh dibuat setelah asumsi lama terbukti benar atau diganti berdasarkan bukti.
 
 **Escape hatch:**
 - Maksimal **3 siklus** hypothesis → instrument → gagal per ronde.

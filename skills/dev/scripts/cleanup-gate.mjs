@@ -11,6 +11,9 @@ const RULES = [
   { name: "debug-probe", regex: /\[DEBUG-[^\]]*\]/ },
   { name: "placeholder-stub", regex: /throw new Error\(["']Not implemented["']\)|NotImplementedError|TODO:\s*implement/i },
   { name: "secret-token", regex: /\b(ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16})\b|-----BEGIN [A-Z ]*PRIVATE KEY-----/ },
+  { name: "suppression-eslint-disable", regex: /\beslint-disable(?:-next-line|-line)?\b/, codeOnly: true },
+  { name: "suppression-ts-ignore", regex: /@ts-ignore\b/, codeOnly: true },
+  { name: "suppression-ts-expect-error", regex: /@ts-expect-error\b/, codeOnly: true },
 ];
 
 function parseArgs(argv) {
@@ -40,7 +43,9 @@ function scanDiff(diffText) {
       currentLine++;
       if (currentFile.endsWith("cleanup-gate.mjs")) continue;
       const content = line.slice(1);
+      const isDoc = /\.(md|mdx|txt|rst)$/i.test(currentFile);
       for (const rule of RULES) {
+        if (rule.codeOnly && isDoc) continue;
         if (rule.regex.test(content)) {
           findings.push({
             file: currentFile,

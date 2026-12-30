@@ -14,6 +14,7 @@ Tulis config yang skill lain baca. Run sekali per repo. Deteksi state repo nyata
 - `--refresh --force` — `--refresh` + full overwrite managed block AGENTS.md/CONTEXT.md serta stack docs yang aktif (abaikan marker manual, semua section ditulis ulang dari scan)
 - `--migrate-structure` — One-shot migrasi struktur lama ke AGENTS.md (root) + CONTEXT.md (.workspace/context/) + work card `work/F-<id>.md`. Hanya jalan kalau struktur lama (PROJECT.md, legacy context, dsb.) atau artifact `.scratch/<slug>/` terdeteksi.
 - `--no-context` — Setup tanpa CONTEXT.md dan stack docs detail (project kecil). Hanya menghasilkan AGENTS.md dan CLAUDE.md pointer. Default: CONTEXT.md aktif.
+- `--verification-skill` — Opsi untuk project baru: buat project-local verification skill + feature map ringkas (lihat Step 3 New Project).
 
 ## AGENTS.md vs CONTEXT.md Split Rules
 
@@ -135,6 +136,7 @@ Buat folder `.workspace/context/` kalau belum ada.
 - Tanya: "Generate ARCHITECTURE.md? [y/N]" — `ask-me` bantu isi dari [template](docs/TEMPLATES.md#architecturemd)
 - Setup seed pertama `.workspace/context/SRS.md`: hanya isi Global Requirements jika ada keputusan global/NFR hasil interview (format EARS); Feature Registry dan Feature Requirements tetap kosong. Update selanjutnya milik `to-requirements` (single-writer).
 - **Prototype opt-in**: tanya "Desain UI/logic mau divalidasi dulu via `prototype` sebelum SRS difinalisasi? [y/N]". Ya → jalankan LOGIC/UI; decision capture disimpan pada work card `F-<id>`, dan hanya requirement lintas fitur yang dipromosikan ke Global Requirements SRS melalui `to-requirements`. Tidak → langsung finalisasi.
+- **Verification skill opt-in (`--verification-skill` atau saat setup)**: tanya "Buat project-local verification skill + feature map? [y/N]". Ya → buat skill verifikasi lokal project (mis. `.agents/skills/verify-<slug>/SKILL.md`) berisi perintah verifikasi nyata dan batasnya, plus `Feature Map` ringkas di `.workspace/context/CONTEXT.md` yang memetakan fitur ke file, test, dan perintah cek. Skill ini merujuk `PRINCIPLES.md` dan tidak menduplikasi aturan workflow global.
 - Setup tidak lanjut Step 4 sampai `ask-me` selesai
 
 

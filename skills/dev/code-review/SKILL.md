@@ -80,6 +80,12 @@ Universal mode tidak mengasumsikan `.workspace`; gunakan inline spec/path user, 
 
 Gunakan Context Resolver. Cari file dokumentasi coding style (`CODING_STANDARDS.md`, `CONTRIBUTING.md`, dll) jika tersedia. Project mode: baca `.workspace/context/CODE_STYLE.md` bila flag `has_code_style: true` dan kirim ke sub-agent Standards sebagai standar utama; baca `.workspace/context/SECURITY.md` bila flag `has_security: true` dan kirim ke sub-agent Correctness/Safety sebagai baseline keamanan project.
 
+**Kebersihan komentar dan suppression (baru di diff)**:
+- Flag penambahan baru `eslint-disable`, `@ts-ignore`, `@ts-expect-error` tanpa alasan tertulis dan tanpa rencana perbaikan.
+- Flag komentar alibi atau narasi panjang yang menjelaskan riwayat perubahan alih-alih kontrak kode, serta `TODO` tanpa konteks (siapa/kapan/syarat selesai).
+- Kecualikan lisensi, kontrak API publik, dan komentar perilaku eksternal non-obvious yang terbukti relevan.
+- Temuan suppression/komentar menjadi blocking jika menutupi bug, error type, atau aturan keamanan nyata; selain itu non-blocking P3.
+
 **Smell baseline** (selalu bawa, Fowler *Refactoring* ch.3):
 - Speculative Generality → hapus, inline sampai kebutuhan nyata
 - Message Chains (`a.b().c().d()`) → sembunyikan di balik 1 method
