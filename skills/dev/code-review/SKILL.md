@@ -131,7 +131,7 @@ Jalankan sub-agent read-only, terpisah (kecuali dalam kondisi Fast-Path Review d
 
 - **Standards** menerima diff + commit list (kosong jika `none`), standar project, smell baseline. Laporkan lokasi, kutip rule/sumber, bedakan pelanggaran jelas dari judgement call, dan abaikan hal yang tooling sudah tangani. Maksimal 400 kata.
 - **Spec** menerima diff + seluruh sumber spec yang ditemukan, termasuk `Ref` dan `Done`. Laporkan requirement hilang/parsial, scope creep, implementasi keliru, traceability gap, dan status tiap Done criterion; kutip sumber. Maksimal 400 kata.
-- **Correctness/Safety** menerima diff + file terkait dan test yang relevan. Cari bug/regresi, security/privacy, data loss, error handling, concurrency, serta test penting yang hilang. Setiap temuan harus menyebut lokasi dan bukti; jangan laporkan spekulasi sebagai fakta. Maksimal 400 kata.
+- **Correctness/Safety** menerima diff + file terkait dan test yang relevan. Cari bug/regresi, security/privacy, data loss, error handling, concurrency, serta test penting yang hilang (termasuk `PRESENT_BEHAVIOR_UNVERIFIED`: kode ada & terhubung, tapi transisi state/cleanup/ordering belum diuji; dan `coincidental_reliance`: test lulus kebetulan karena prakondisi implisit). Setiap temuan harus menyebut lokasi dan bukti; jangan laporkan spekulasi sebagai fakta. Maksimal 400 kata.
 
 Temuan **blocking**: bug/regresi yang berdampak nyata, celah keamanan/privacy, risiko kehilangan/korupsi data, requirement/Done criterion wajib yang tidak terpenuhi, atau error validasi yang belum terselesaikan. Smell, style judgement, dan saran non-kritis adalah **non-blocking**.
 
@@ -146,6 +146,8 @@ Setiap temuan pada Correctness, Spec, dan Standards wajib diklasifikasikan ke da
 P-level adalah label keparahan, bukan penentu blocking. Status blocking mengikuti definisi di Step 4. P0 dan P1 menjadi blocking bila dampak nyata terbukti. P2 menjadi blocking hanya bila dampak nyata terbukti. P3 selalu non-blocking.
 
 Setiap temuan wajib menyertakan label kepastian: `[High confidence]` atau `[Medium confidence]`. Temuan `Low confidence` dilarang dilaporkan sebagai blocker.
+
+**Disposition & Accepted Risks Log (opsional):** risiko non-blocker dapat dicatat dengan status `mitigate | accept | transfer`. Risiko non-blocker yang sudah berstatus `accept` oleh user tidak dilaporkan ulang pada review berikutnya.
 
 ### Sub-Agent Error Handling
 

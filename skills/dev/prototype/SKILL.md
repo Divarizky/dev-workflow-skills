@@ -60,14 +60,14 @@ Jika ambigu, default ke `LOGIC` untuk pertanyaan backend/state atau `UI` untuk f
 
 ## Prototype Workflow
 
-1. **Brief** — tulis question, hypothesis, criteria, context, dan batasan.
+1. **Brief** — tulis question, hypothesis, criteria, context, dan batasan. (Khusus branch `UI`: jika arah visual masih terbuka, tawarkan 2–3 arah referensi moodboard/prior art — tema, palet, kepadatan layout — sebelum build; lewati jika arah sudah jelas.)
 2. **Approval** — persetujuan brief mengizinkan pembuatan prototype runnable.
-3. **Context review** — baca code, docs, data shape, design system, dan constraint yang relevan. Gunakan hanya sebagai referensi untuk artifact mandiri.
-4. **Build and run** — buat prototype runnable di `.workspace/prototypes/<slug>/`. Gunakan bentuk yang ditentukan branch UI atau LOGIC.
-5. **Review** — berikan path, URL/file, dan instruksi run; minta user mencoba atau me-review, termasuk bagian yang disukai, membingungkan, atau ingin digabung.
+3. **Context review** — baca code, docs, data shape, design system, dan constraint yang relevan. Gunakan hanya sebagai referensi untuk artifact mandiri. (Khusus branch `UI`: wajib enumerate komponen nyata dan token desain dasar — warna, tipografi, spacing — yang benar-benar ada di repo; jangan dari ingatan.)
+4. **Build and run** — buat prototype runnable di `.workspace/prototypes/<slug>/`. Gunakan bentuk yang ditentukan branch UI atau LOGIC. (Khusus branch `UI`: bangun 2–3 varian di dalam SATU `index.html` di balik 1 switcher tombol/keyboard `1`/`2`/`3`, masing-masing berlabel jelas, dan sertakan minimal 1 alternatif yang belum diminta user.)
+5. **Review** — berikan path, URL/file, dan instruksi run; minta user mencoba atau me-review, termasuk bagian yang disukai, membingungkan, atau ingin digabung. (Khusus branch `UI`: jika tool browser/screenshot tersedia, uji interaksi dan ambil bukti visual desktop & mobile untuk tiap varian sebelum meminta review user.)
 6. **Evaluate** — jadikan feedback user bukti utama. Cocokkan secara ringkas dengan success criteria, trade-off, accessibility/responsive concern, dan risiko. Jangan mengubah selera menjadi klaim validasi tanpa evidence.
 7. **Capture** — Project mode memperbarui section `## Prototype Decision` pada `.workspace/work/F-<id>.md`; Universal mode menampilkan decision capture di chat.
-8. **Cleanup** — setelah decision capture selesai, hapus hanya subfolder prototype yang dibuat untuk pertanyaan ini. Tampilkan path sebelum cleanup; jangan menghapus parent `.workspace/prototypes/`, subfolder lain, atau file existing. Jika batasnya tidak jelas, berhenti dan minta konfirmasi.
+8. **Cleanup** — setelah decision capture selesai, hapus hanya subfolder prototype yang dibuat untuk pertanyaan ini. Khusus branch `UI`: **JANGAN hapus subfolder prototype sebelum `UI Contract` / `.workspace/context/DESIGN.md` selesai ditulis dan disetujui.** Tampilkan path sebelum cleanup; jangan menghapus parent `.workspace/prototypes/`, subfolder lain, atau file existing. Jika batasnya tidak jelas, berhenti dan minta konfirmasi.
 9. **Phase exit** — sarankan skill berikutnya, tetapi jangan otomatis menjalankannya.
 
 ## Batasan Prototype Runnable
@@ -99,6 +99,19 @@ Jika ambigu, default ke `LOGIC` untuk pertanyaan backend/state atau `UI` untuk f
 **Rejected/discarded:** <bagian yang dibuang dan alasannya>
 **Open risks:** <risiko yang belum terjawab atau `none`>
 **Suggested next skill:** `implement` | `to-tasks` | `improve-architecture` | `prototype` | `ask-me` | `none`
+```
+
+Khusus branch `UI`, tambahkan bagian opsional berikut (atau kunci ke `.workspace/context/DESIGN.md` bila berlaku lintas fitur) menggunakan angka/nilai nyata dari varian pemenang:
+
+```markdown
+### UI Contract (opsional — branch UI)
+
+**Colors/Tokens:** <token warna nyata dari repo/varian pemenang>
+**Typography:** <font family, size, weight, line-height nyata>
+**Spacing/Radii/Breakpoints:** <skala spacing, radius, dan breakpoint nyata>
+**Real Components:** <komponen nyata di repo yang dipakai ulang>
+**Interactive States:** <default / hover / focus / empty / loading / error>
+**Explicit Exclusions:** <elemen/efek/komponen yang sengaja tidak dibawa ke implementasi>
 ```
 
 ## Phase Exit

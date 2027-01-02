@@ -81,6 +81,11 @@ Persempit kandidat file yang bermasalah menggunakan `grep`/`find` atau sub-agent
 
 **Non-deterministic** (repro <100%): targetkan peningkatan **reproduction rate** — loop trigger, paralelkan, tambah stress, incremental complexity. Jangan mengekspos secret atau PII dalam log/probe; gunakan redaksi dan hapus instrumentation sementara sebelum selesai.
 
+**`bug_class`** (tentukan di Phase 1 untuk memilih teknik debug; perbarui di Phase 3 bila bukti berubah):
+- `bohrbug` (deterministik, repro 100%) → test seam, `git bisect run`, atau single breakpoint.
+- `heisenbug-mandelbug` (berubah saat diamati / state kompleks) → non-intrusive log, differential run, atau minimal isolated repro.
+- `concurrency` (intermittent / race / ordering) → stress/fuzz loop, barrier/deterministic scheduler, atau trace urutan event.
+
 **Build the Lever**: jika reproduksi atau verifikasi butuh lebih dari 3 langkah manual, buat skrip repro deterministik (satu perintah, exit code jelas pass/fail) dan simpan sebagai alat bantu test. Jangan mengulang langkah manual yang sama di tiap iterasi.
 
 **Bukan bug** (expected behavior, env/config mismatch): stop, jelaskan temuan ke user, dan tutup diagnosis dengan status yang sesuai.
@@ -98,6 +103,8 @@ Buat daftar hipotesis, ranking paling mungkin. Tiap hipotesis wajib punya **pred
 Prioritaskan hipotesis dari perubahan terbaru: `git log`/diff sejak bug pertama muncul. Jika titik awal tidak diketahui, nyatakan asumsi dan gunakan bukti yang tersedia.
 
 Tampilkan ranking ke user agar bisa di-re-rank berdasarkan konteks domain. Pada mode interaktif, setelah ranking ditampilkan, tunggu koreksi bila user ingin mengubah prioritas; jika tidak ada koreksi, lanjut dengan ranking sendiri. Pada Execution Policy autonomous, skip tunggu koreksi ranking di Phase 3 dan langsung lanjutkan verifikasi hipotesis dengan urutan ranking teratas yang dihasilkan.
+
+**Eliminated (append-only):** catat setiap hipotesis yang sudah gugur beserta bukti terverifikasi (probe/log/test). Jangan hapus atau mengulang hipotesis di daftar ini agar sesi atau worker berikutnya tidak mengulang investigasi yang sama.
 
 ## Phase 4 — Instrument
 

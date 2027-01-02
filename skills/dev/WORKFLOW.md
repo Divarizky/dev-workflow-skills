@@ -121,6 +121,7 @@ ask-me
   - Simpan ke section `## Gotchas` pada `.workspace/context/CONTEXT.md` (Project mode).
   - Simpan ke `agent-memory` (`memory save --type note --sources ...`) bila CLI atau skill agent-memory tersedia.
   - **Promotion rule (Encode Lessons in Structure)**: kesalahan yang berulang **2x** wajib dipromosikan menjadi type, lint rule, CI check, atau skrip gate — bukan menambah kalimat markdown baru. Menambah prosa aturan hanya boleh jika tidak ada mekanisme otomatis yang bisa menegakkannya, dan aturan itu ditulis di satu source of truth.
+  - **Audit trail opsi yang ditolak**: log opsi yang ditolak bersifat audit-only (NOT for LLM consumption) dan tidak boleh disalin mentah ke prompt/konteks task berikutnya.
   - Usulkan perbaikan guardrail atau aturan (`AGENTS.md`, `CODE_STYLE.md`, `SECURITY.md`) bila ditemukan celah kebijakan berulang, lalu jalankan Promotion rule di atas.
 
 ## Safety Checkpoint
