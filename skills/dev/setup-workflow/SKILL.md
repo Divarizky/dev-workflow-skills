@@ -12,7 +12,7 @@ Tulis config yang skill lain baca. Run sekali per repo. Deteksi state repo nyata
 
 - `--refresh` — Re-scan codebase, update managed block AGENTS.md + CONTEXT.md + ARCHITECTURE.md + conditional stack docs (SECURITY.md, CODE_STYLE.md, DATABASE.md, API.md bila aktif) secara merge-safe, bump `context_updated` di project-meta.md. No overwrite ADR.md/TRACKER.md/SRS.md/work/.
 - `--refresh --force` — `--refresh` + full overwrite managed block AGENTS.md/CONTEXT.md serta stack docs yang aktif (abaikan marker manual, semua section ditulis ulang dari scan)
-- `--migrate-structure` — One-shot migrasi struktur lama ke AGENTS.md (root) + CONTEXT.md (.workspace/context/) + work card `work/F-<id>.md`. Hanya jalan kalau struktur lama (PROJECT.md, legacy context, dsb.) atau artifact `.scratch/<slug>/` terdeteksi.
+- `--migrate-structure` — One-shot migrasi struktur lama ke AGENTS.md (root) + CONTEXT.md (.workspace/context/) + work card `work/REQ-<id>.md`. Hanya jalan kalau struktur lama (PROJECT.md, legacy context, dsb.) atau artifact `.scratch/<slug>/` terdeteksi.
 - `--no-context` — Setup tanpa CONTEXT.md dan stack docs detail (project kecil). Hanya menghasilkan AGENTS.md dan CLAUDE.md pointer. Default: CONTEXT.md aktif.
 - `--verification-skill` — Opsi untuk project baru: buat project-local verification skill + feature map ringkas (lihat Step 3 New Project).
 
@@ -39,7 +39,7 @@ Semua file context lahir dari skeleton fixed di [docs/TEMPLATES.md](docs/TEMPLAT
 | `CLAUDE.md` | pointer `@AGENTS.md` untuk Claude Code (root) | setup |
 | `CONTEXT.md` | file map, domain model, pattern, gotcha, riwayat keputusan (.workspace/context/) | setup/ask-me |
 | `SRS.md` | baseline requirement global + Feature Registry + requirement fitur approved | `to-requirements` tunggal |
-| `work/F-<id>.md` | work card sementara: requirement detail + task aktif | `to-requirements` + `to-tasks` + `implement` |
+| `work/REQ-<id>.md` | work card sementara: requirement detail + task aktif | `to-requirements` + `to-tasks` + `implement` |
 | `TRACKER.md` | progres eksekusi fitur | `to-tasks` + `implement` |
 | `ADR.md` | keputusan final berformat | alur ADR per skill |
 | `ARCHITECTURE.md` | module map + arah dependency (conditional) | setup/refresh |
@@ -53,10 +53,10 @@ Rule isi saat grill/scan:
 - Penjelasan > 1 baris, contoh, edge case, file map lengkap → CONTEXT.md
 - Requirement behavior (format EARS) lintas fitur/NFR → `.workspace/context/SRS.md` — bukan CONTEXT.md
 - Requirement fitur yang sudah approved → `.workspace/context/SRS.md` Feature Requirements
-- Detail requirement dan task yang masih dikerjakan → `.workspace/work/F-<id>.md`
+- Detail requirement dan task yang masih dikerjakan → `.workspace/work/REQ-<id>.md`
 - Section yang boleh di-refresh WAJIB marker `<!-- auto -->` di bawah heading
 - Section tanpa marker = manual, `--refresh` tidak menyentuh
-- Setiap bullet faktual di section `<!-- auto -->` pada stack docs wajib punya `Source:` path yang ada dan isinya sudah diverifikasi (item approved yang belum dibangun memakai `Source: .workspace/work/F-<id>.md (planned)`); bullet panduan umum tidak memakai `Source:` dan berada di section tanpa marker; `--refresh` menolak menulis klaim tanpa Source (lihat Protocol Missing Stack Docs di `../shared/COMMON.md`)
+- Setiap bullet faktual di section `<!-- auto -->` pada stack docs wajib punya `Source:` path yang ada dan isinya sudah diverifikasi (item approved yang belum dibangun memakai `Source: .workspace/work/REQ-<id>.md (planned)`); bullet panduan umum tidak memakai `Source:` dan berada di section tanpa marker; `--refresh` menolak menulis klaim tanpa Source (lihat Protocol Missing Stack Docs di `../shared/COMMON.md`)
 
 ### Managed Block Rules untuk AGENTS.md
 
@@ -135,7 +135,7 @@ Buat folder `.workspace/context/` kalau belum ada.
 - `--no-context` → `ask-me` tulis profil dan detail ringkas ke managed block AGENTS.md saja (tanpa membuat CONTEXT.md dan tanpa marker `<!-- auto -->` pada detail ringkas; lewati stack docs, AC-07)
 - Tanya: "Generate ARCHITECTURE.md? [y/N]" — `ask-me` bantu isi dari [template](docs/TEMPLATES.md#architecturemd)
 - Setup seed pertama `.workspace/context/SRS.md`: hanya isi Global Requirements jika ada keputusan global/NFR hasil interview (format EARS); Feature Registry dan Feature Requirements tetap kosong. Update selanjutnya milik `to-requirements` (single-writer).
-- **Prototype opt-in**: tanya "Desain UI/logic mau divalidasi dulu via `prototype` sebelum SRS difinalisasi? [y/N]". Ya → jalankan LOGIC/UI; decision capture disimpan pada work card `F-<id>`, dan hanya requirement lintas fitur yang dipromosikan ke Global Requirements SRS melalui `to-requirements`. Tidak → langsung finalisasi.
+- **Prototype opt-in**: tanya "Desain UI/logic mau divalidasi dulu via `prototype` sebelum SRS difinalisasi? [y/N]". Ya → jalankan LOGIC/UI; decision capture disimpan pada work card `REQ-<id>`, dan hanya requirement lintas fitur yang dipromosikan ke Global Requirements SRS melalui `to-requirements`. Tidak → langsung finalisasi.
 - **Verification skill opt-in (`--verification-skill` atau saat setup)**: tanya "Buat project-local verification skill + feature map? [y/N]". Ya → buat skill verifikasi lokal project (mis. `.agents/skills/verify-<slug>/SKILL.md`) berisi perintah verifikasi nyata dan batasnya, plus `Feature Map` ringkas di `.workspace/context/CONTEXT.md` yang memetakan fitur ke file, test, dan perintah cek. Skill ini merujuk `PRINCIPLES.md` dan tidak menduplikasi aturan workflow global.
 - Setup tidak lanjut Step 4 sampai `ask-me` selesai
 
@@ -147,13 +147,13 @@ Tulis jika belum ada. Sudah ada & format valid → skip. Format rusak/kosong →
 
 - Aturan canonical berada di `../shared/TDD.md` dan selalu dibaca oleh `implement`.
 - `.workspace/context/SRS.md` — baseline requirement global + Feature Registry + Feature Requirements, lahir dari [template](docs/TEMPLATES.md#srsmd). Single-writer konten requirement: `to-requirements`.
-- `.workspace/work/F-<id>.md` — work card sementara berisi requirement detail dan task aktif, lahir dari [template](docs/TEMPLATES.md#work-card). ID fitur dialokasikan dari Feature Registry dan tidak boleh dipakai ulang.
+- `.workspace/work/REQ-<id>.md` — work card sementara berisi requirement detail dan task aktif, lahir dari [template](docs/TEMPLATES.md#work-card). ID fitur dialokasikan dari Feature Registry dan tidak boleh dipakai ulang.
 - `.workspace/context/TRACKER.md` — index progres eksekusi per fitur, lahir dari [template](docs/TEMPLATES.md#trackermd). Status requirement ada di SRS; jangan diduplikat di tracker. Single-writer: `to-tasks` (buat entry dan `issue`), `implement` (counter `task_done`/`status`):
   ```yaml
   # Progres eksekusi fitur. Lifecycle requirement = lihat `.workspace/context/SRS.md`.
   tracker: local
   features:
-    - id: F-<id>
+    - id: REQ-<id>
       status: open          # open | done — semua task Done = done
       source: to-requirements | ask-me | manual
       created: <YYYY-MM-DD>
@@ -214,8 +214,8 @@ A. Struktur lama terdeteksi → konsolidasi ke `AGENTS.md` root dan `context/`:
 B. Artifact fitur legacy `.workspace/.scratch/<slug>/` terdeteksi → migrasikan secara eksplisit:
 1. Baca requirements dan tasks yang ada; jangan menghapus source legacy pada tahap ini.
 2. Cocokkan dengan Feature Registry yang sudah ada. Jika belum ada ID, alokasikan ID fitur berikutnya yang belum pernah dipakai; jangan gunakan ulang ID lama.
-3. Gabungkan requirement detail dan task ke `.workspace/work/F-<id>.md`; pertahankan AC, `Ref`, status requirement, dan evidence yang tersedia.
-4. Tampilkan mapping `<slug> → F-<id>` serta preview file sebelum menulis.
+3. Gabungkan requirement detail dan task ke `.workspace/work/REQ-<id>.md`; pertahankan AC, `Ref`, status requirement, dan evidence yang tersedia.
+4. Tampilkan mapping `<slug> → REQ-<id>` serta preview file sebelum menulis.
 5. Setelah validasi dan konfirmasi user, hapus artifact legacy yang sudah berhasil dimigrasikan.
 
 Print: "Migration complete. Structure updated (AGENTS.md + CONTEXT.md + work cards)."

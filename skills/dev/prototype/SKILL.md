@@ -21,7 +21,7 @@ Sebelum coding, tentukan work root: Git root jika tersedia; jika bukan repo Git,
 Semua file prototype dan asset pendukung harus berada di subfolder tersebut. Jangan menimpa prototype yang sudah ada; pilih slug lain jika path sudah dipakai. Jangan membuat `.workspace/project-meta.md` hanya untuk menyimpan prototype.
 
 - Branch `UI` dan `LOGIC` sama-sama menyimpan artifact runnable di lokasi ini.
-- Project mode: decision capture tetap ditulis ke section `## Prototype Decision` pada `.workspace/work/F-<id>.md`. Jika work card belum ada, alokasikan `F-<id>` dan buat card melalui pola `to-requirements` terlebih dahulu.
+- Project mode: decision capture tetap ditulis ke section `## Prototype Decision` pada `.workspace/work/REQ-<id>.md`. Jika work card belum ada, alokasikan `REQ-<id>` dan buat card melalui pola `to-requirements` terlebih dahulu.
 - Universal mode: artifact runnable tetap dibuat di `.workspace/prototypes/`; decision capture ditampilkan di chat dan **jangan membuat file decision `.md`**.
 
 ## Design Brief and Approval Gate
@@ -66,7 +66,7 @@ Jika ambigu, default ke `LOGIC` untuk pertanyaan backend/state atau `UI` untuk f
 4. **Build and run** — buat prototype runnable di `.workspace/prototypes/<slug>/`. Gunakan bentuk yang ditentukan branch UI atau LOGIC. (Khusus branch `UI`: bangun 2–3 varian di dalam SATU `index.html` di balik 1 switcher tombol/keyboard `1`/`2`/`3`, masing-masing berlabel jelas, dan sertakan minimal 1 alternatif yang belum diminta user.)
 5. **Review** — berikan path, URL/file, dan instruksi run; minta user mencoba atau me-review, termasuk bagian yang disukai, membingungkan, atau ingin digabung. (Khusus branch `UI`: jika tool browser/screenshot tersedia, uji interaksi dan ambil bukti visual desktop & mobile untuk tiap varian sebelum meminta review user.)
 6. **Evaluate** — jadikan feedback user bukti utama. Cocokkan secara ringkas dengan success criteria, trade-off, accessibility/responsive concern, dan risiko. Jangan mengubah selera menjadi klaim validasi tanpa evidence.
-7. **Capture** — Project mode memperbarui section `## Prototype Decision` pada `.workspace/work/F-<id>.md`; Universal mode menampilkan decision capture di chat.
+7. **Capture** — Project mode memperbarui section `## Prototype Decision` pada `.workspace/work/REQ-<id>.md`; Universal mode menampilkan decision capture di chat.
 8. **Cleanup** — setelah decision capture selesai, hapus hanya subfolder prototype yang dibuat untuk pertanyaan ini. Khusus branch `UI`: **JANGAN hapus subfolder prototype sebelum `UI Contract` / `.workspace/context/DESIGN.md` selesai ditulis dan disetujui.** Tampilkan path sebelum cleanup; jangan menghapus parent `.workspace/prototypes/`, subfolder lain, atau file existing. Jika batasnya tidak jelas, berhenti dan minta konfirmasi.
 9. **Phase exit** — sarankan skill berikutnya, tetapi jangan otomatis menjalankannya.
 
@@ -118,7 +118,7 @@ Khusus branch `UI`, tambahkan bagian opsional berikut (atau kunci ke `.workspace
 
 Setelah decision capture selesai:
 
-1. Project mode: tampilkan ringkasan keputusan dan path `.workspace/work/F-<id>.md`. Universal mode: tampilkan ringkasan keputusan langsung di chat.
+1. Project mode: tampilkan ringkasan keputusan dan path `.workspace/work/REQ-<id>.md`. Universal mode: tampilkan ringkasan keputusan langsung di chat.
 2. Laporkan path prototype dan instruksi menjalankannya sebelum cleanup. Setelah hasil direview dan dicatat, bersihkan hanya subfolder prototype untuk pertanyaan ini sesuai aturan cleanup.
 3. Sarankan skill berikutnya berdasarkan hasil:
    - `implement` — keputusan tervalidasi dan siap dibuat;

@@ -30,7 +30,7 @@ Precedence: instruksi user saat ini > file ini > .workspace/context/CONTEXT.md >
 - <pola/status yang sering dicek>
 
 ## Context & Details
-Domain/file map/pattern/gotcha → `.workspace/context/CONTEXT.md` · Security → `.workspace/context/SECURITY.md` · Style → `.workspace/context/CODE_STYLE.md` · Data → `.workspace/context/DATABASE.md` · Endpoints → `.workspace/context/API.md` · Requirement baseline → `.workspace/context/SRS.md` · Work aktif → `.workspace/work/F-<id>.md` · Progres → `.workspace/context/TRACKER.md` · Keputusan final → `.workspace/context/ADR.md`
+Domain/file map/pattern/gotcha → `.workspace/context/CONTEXT.md` · Security → `.workspace/context/SECURITY.md` · Style → `.workspace/context/CODE_STYLE.md` · Data → `.workspace/context/DATABASE.md` · Endpoints → `.workspace/context/API.md` · Requirement baseline → `.workspace/context/SRS.md` · Work aktif → `.workspace/work/REQ-<id>.md` · Progres → `.workspace/context/TRACKER.md` · Keputusan final → `.workspace/context/ADR.md`
 <!-- workflow:end -->
 ```
 
@@ -136,7 +136,7 @@ Single-writer konten requirement: `to-requirements`.
 <!-- kosong sampai feature requirement disetujui -->
 ```
 
-SRS tidak menyimpan path `work/F-<id>.md`. Status di Feature Registry adalah lifecycle requirement, bukan progres eksekusi; progres ada di TRACKER.md. Feature ID tidak boleh dipakai ulang walaupun work card dihapus.
+SRS tidak menyimpan path `work/REQ-<id>.md`. Status di Feature Registry adalah lifecycle requirement, bukan progres eksekusi; progres ada di TRACKER.md. Feature ID tidak boleh dipakai ulang walaupun work card dihapus.
 
 ### Example: first feature (documentation example only)
 
@@ -158,7 +158,7 @@ SRS tidak menyimpan path `work/F-<id>.md`. Status di Feature Registry adalah lif
 
 ## Work Card
 
-Path: `.workspace/work/F-<id>.md`. Satu file menggabungkan requirement detail dan task aktif. File boleh dihapus setelah requirement approved sudah tersalin ke SRS dan seluruh task selesai.
+Path: `.workspace/work/REQ-<id>.md`. Satu file menggabungkan requirement detail dan task aktif. File boleh dihapus setelah requirement approved sudah tersalin ke SRS dan seluruh task selesai.
 
 ```markdown
 ---
@@ -268,7 +268,7 @@ features:
     issue: <owner/repo>#<number>  # opsional; diisi to-tasks setelah issue fitur dibuat
 ```
 
-Single-writer: `to-tasks` (buat entry dan `issue`), `implement` (counter `task_done`/`status`). Task aktif dan detailnya disimpan di `.workspace/work/F-<id>.md`.
+Single-writer: `to-tasks` (buat entry dan `issue`), `implement` (counter `task_done`/`status`). Task aktif dan detailnya disimpan di `.workspace/work/REQ-<id>.md`.
 
 ---
 
@@ -386,7 +386,7 @@ Path: `.workspace/context/DATABASE.md`. Conditional — dibuat jika project meng
 # DATABASE — <name>
 
 Struktur data, relasi, dan aturan perubahan skema yang aman.
-Model yang masih kandidat disimpan di work card `F-<id>.md`; model approved dicatat di sini.
+Model yang masih kandidat disimpan di work card `REQ-<id>.md`; model approved dicatat di sini.
 
 ## Stack & Connection <!-- auto -->
 - Database & Provider: <PostgreSQL / SQLite / Supabase / Neon / etc.> — Source: <config>

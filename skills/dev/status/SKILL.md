@@ -27,8 +27,8 @@ Baca `.workspace/context/TRACKER.md` (ID fitur/progres eksekusi; lifecycle requi
 - Tidak ada/format invalid → laporkan: ".workspace/context/TRACKER.md tidak terbaca. Tawarkan `setup-workflow` untuk memperbaiki persistence."
 
 ### 2. Active Tasks
-Untuk feature `id: F-<id>` dengan `status: open` di tracker:
-- Cek work card `.workspace/work/F-<id>.md` ada. Tidak ada → laporkan: "Work card F-<id> tidak ditemukan." Skip.
+Untuk feature `id: REQ-<id>` dengan `status: open` di tracker:
+- Cek work card `.workspace/work/REQ-<id>.md` ada. Tidak ada → laporkan: "Work card REQ-<id> tidak ditemukan." Skip.
 - Baca section `## Tasks` dengan subheading `### Queue`/`### In Progress`/`### Done`, checkbox `[ ]`/`[x]`.
 
 Ekstrak:
@@ -36,8 +36,8 @@ Ekstrak:
 - **Queue eligible**: di `### Queue`, `[ ]` yang `Depends:` sudah `[x]` di `### Done` → task teratas
 - **Queue count**: total `[ ]` di `### Queue`
 
-Work card tidak ada tapi tracker bilang `open` → laporkan: "F-<id>: work card tidak ditemukan."
-File ada tapi format tidak parse → laporkan: "F-<id>: work card format tidak dikenal."
+Work card tidak ada tapi tracker bilang `open` → laporkan: "REQ-<id>: work card tidak ditemukan."
+File ada tapi format tidak parse → laporkan: "REQ-<id>: work card format tidak dikenal."
 
 ### 3. Latest Handoff
 Project: cari file terbaru di `.workspace/handoffs/` — `ls -t .workspace/handoffs/*.md 2>/dev/null | head -1` (sort by mtime, bukan string filename).

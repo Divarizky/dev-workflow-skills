@@ -19,7 +19,7 @@ Dipanggil eksplisit atau melalui route `ask-me`: "buat requirements", "tulis spe
 ## Prerequisites
 
 [Prerequisites](../shared/COMMON.md#prerequisites) — `.workspace/project-meta.md` opsional. Tanpa workspace, gunakan universal mode: draft hanya ditampilkan di chat dan statusnya dicatat di respons.
-`implement` mungkin sudah memiliki tracking tambahan. Project mode: baca Feature Registry di `.workspace/context/SRS.md` dan work card `.workspace/work/F-<id>.md` jika tersedia. Universal mode: gunakan hanya context percakapan dan file yang user berikan.
+`implement` mungkin sudah memiliki tracking tambahan. Project mode: baca Feature Registry di `.workspace/context/SRS.md` dan work card `.workspace/work/REQ-<id>.md` jika tersedia. Universal mode: gunakan hanya context percakapan dan file yang user berikan.
 
 ## Step 1 — Context Before Exploration
 
@@ -27,7 +27,7 @@ Jangan eksplorasi codebase dulu. Gunakan Context Resolver dari `../shared/COMMON
 
 1. Baca context project hanya jika tersedia: `AGENTS.md` (root) untuk quick reference, `CONTEXT.md` (`.workspace/context/`) untuk detail, `ADR.md` untuk keputusan arsitektur, `.workspace/context/SRS.md` untuk baseline requirements/Feature Registry, dan conditional stack docs (`SECURITY.md`, `CODE_STYLE.md`, `DATABASE.md`, `API.md`) bila relevan.
 2. Jika ada stack doc yang belum aktif (`has_*: false`) tetapi fitur baru membutuhkannya (misal fitur butuh DB tapi `DATABASE.md` belum ada), ikuti **Protocol Missing Stack Docs** di `../shared/COMMON.md`: catat model/endpoint/konvensi sebagai `Proposed` di `Implementation Decisions → Open`, dan siapkan AC bootstrap.
-3. Project mode: cari feature berdasarkan `F-<id>` di Feature Registry dan baca `.workspace/work/F-<id>.md` jika tersedia.
+3. Project mode: cari feature berdasarkan `REQ-<id>` di Feature Registry dan baca `.workspace/work/REQ-<id>.md` jika tersedia.
 4. Universal mode: gunakan keputusan dari percakapan dan file project relevan yang dapat diakses.
 5. Eksplorasi codebase terfokus — maks 10 file atau 5 menit. Fokus area relevan fitur (baca nama file/directory di path terkait, bukan seluruh repo).
 
@@ -162,9 +162,9 @@ Contoh:
 
 ### Project Mode
 
-Gunakan work card `.workspace/work/F-<id>.md`.
+Gunakan work card `.workspace/work/REQ-<id>.md`.
 
-- **ID baru**: baca Feature Registry, alokasikan ID `F-<id>` berikutnya yang belum pernah dipakai; jangan memakai ulang ID walaupun work card lama sudah dihapus. Buat `.workspace/work/` bila belum ada.
+- **ID baru**: baca Feature Registry, alokasikan ID `REQ-<id>` berikutnya yang belum pernah dipakai; jangan memakai ulang ID walaupun work card lama sudah dihapus. Buat `.workspace/work/` bila belum ada.
 - **Feature existing**: baca work card dan SRS Feature Requirements berdasarkan ID; update konten dan increment `version` minor.
 - **Metadata**: pertahankan `id`, `created`, dan `source`; update `updated`. `supersedes` hanya berisi ID/version requirement sebelumnya, bukan path.
 - **Draft**: tulis seluruh requirement detail ke work card dengan `status: draft`; SRS belum dianggap baseline approved.
@@ -188,7 +188,7 @@ Sebelum kasih ke user, cek:
 3. **Bootstrap check**: Jika fitur memperkenalkan stack baru yang belum aktif (`has_*: false`), apakah ada minimal 1 AC bootstrap terukur (migrasi skema / base endpoint / auth rule) dan usulan masuk `Implementation Decisions → Open`?
 4. **Seam check**: Seam yang dipilih benar-benar ada di codebase (bukan khayalan)? Seam baru → sebut butuh dibuat.
 5. **Version check**: `version` di-increment benar (baru: 1.0.0, update: minor bump).
-6. **ID check**: `F-<id>` belum pernah dipakai; setiap AC memiliki ID stabil (`AC-01`, `AC-02`, dst.).
+6. **ID check**: `REQ-<id>` belum pernah dipakai; setiap AC memiliki ID stabil (`AC-01`, `AC-02`, dst.).
 7. **SRS check**: saat approval, Feature Registry memakai status lifecycle (`draft|approved|superseded`) dan Feature Requirements tetap berupa requirement terukur, bukan detail implementasi.
 8. **Story check**: setiap User Story punya Priority (P1–P3), `Why this priority`, dan `Independent Test`.
 9. **Edge & REQ check**: setiap Edge Case punya `Penanganan`; setiap `REQ-xx` dipetakan ke minimal satu AC; setiap AC dipetakan ke `REQ-xx` atau `GR-xx`.
@@ -203,7 +203,7 @@ Tampilkan requirements ke user:
 
 ```
 Project mode:
-Draft work card: `.workspace/work/F-<id>.md` v<version>
+Draft work card: `.workspace/work/REQ-<id>.md` v<version>
 
 Universal mode:
 Draft work card: ditampilkan di chat, v<version>
@@ -243,7 +243,7 @@ Chain manual ini hanya untuk kontinuitas sesi. User bisa invoke `to-tasks` langs
 `to-requirements` adalah **single-writer** `.workspace/context/SRS.md` setelah seed awal dari `setup-workflow`. SRS menjadi baseline SOT: Global Requirements, Feature Registry, dan Feature Requirements approved. Work card menyimpan detail draft/kerja dan boleh dihapus; requirement approved tidak boleh hilang dari SRS.
 
 Saat requirements approved:
-1. **Feature Registry**: tambah atau update baris `F-<id>` dengan judul, status `approved`, dan tanggal update. Jangan simpan path work card.
+1. **Feature Registry**: tambah atau update baris `REQ-<id>` dengan judul, status `approved`, dan tanggal update. Jangan simpan path work card.
 2. **Feature Requirements**: sinkronkan scope, requirement `REQ-xx`, `SC-xx`, Edge Cases (sebagai verification), dan verification dari work card. `REQ-xx` dan `SC-xx` scoped di dalam `F-xx`. `Clarifications` dan `Assumptions` tetap di work card; keputusan yang mengikat dicatat di Feature Requirements.
 3. **Global Requirements**: requirement lintas fitur/NFR baru → beri ID `GR-xx`, deduplikasi terhadap requirement existing, lalu tambahkan dalam format EARS. Requirement spesifik fitur tetap di blok fitur.
 4. **Lazy Stack Docs Generation**: Jika fitur yang di-approve memperkenalkan stack baru yang sebelumnya `has_*: false` (misal DB/API/Auth pertama), buat file stack doc terkait (`DATABASE.md`, `API.md`, `SECURITY.md`) dari skeleton di `TEMPLATES.md`. Isi HANYA dengan model, route, atau aturan yang sudah approved di fitur ini (bukan spekulasi). Update flag terkait di `project-meta.md` menjadi `true`.

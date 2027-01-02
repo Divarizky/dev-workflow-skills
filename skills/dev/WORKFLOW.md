@@ -28,7 +28,7 @@ Mode otomatis jika `.workspace/project-meta.md` tersedia dan user tidak meminta 
 
 - Konteks: percakapan aktif ditambah `AGENTS.md` (root, otomatis), `.workspace/context/CONTEXT.md`, `SRS.md`, dan `ADR.md` bila tersedia.
 - Persist state ke `.workspace/` sesuai ownership artifact.
-- Gunakan work card `.workspace/work/F-<id>.md`, SRS, tracker, dan handoff untuk lintas sesi. Work card boleh dihapus setelah requirement approved tersimpan di SRS dan task selesai.
+- Gunakan work card `.workspace/work/REQ-<id>.md`, SRS, tracker, dan handoff untuk lintas sesi. Work card boleh dihapus setelah requirement approved tersimpan di SRS dan task selesai.
 - Artifact yang sudah ada dibaca sebelum membuat atau memperbaruinya.
 
 ### Express Lane (Daily Fast-Track)
@@ -80,7 +80,7 @@ Aturan operasional ada di [shared/COMMON.md#context-resolver](shared/COMMON.md#c
 5. `.workspace/context/ADR.md` — constraint dan keputusan arsitektur final.
 6. Stack docs conditional (`SECURITY.md`, `CODE_STYLE.md`, `DATABASE.md`, `API.md`) bila relevan dengan scope pekerjaan.
 7. File project dan Git status/diff bila relevan.
-8. Artifact workflow lain yang relevan (work card `work/F-<id>.md`, tracker, handoff).
+8. Artifact workflow lain yang relevan (work card `work/REQ-<id>.md`, tracker, handoff).
 
 Jangan mengarang isi context yang tidak tersedia. Nyatakan keterbatasannya bila ada stack docs yang belum aktif (`has_*: false`).
 
@@ -165,7 +165,7 @@ Universal mode tidak membuat atau memperbarui artifact workflow di file. Artifac
 
 | Kebutuhan | Project mode | Universal mode |
 |---|---|---|
-| Work card (requirements + task) | `.workspace/work/F-<id>.md` | draft/hasil ditampilkan di chat + status respons |
+| Work card (requirements + task) | `.workspace/work/REQ-<id>.md` | draft/hasil ditampilkan di chat + status respons |
 | SRS | `.workspace/context/SRS.md` (Global Requirements + Feature Registry + Feature Requirements) | baseline dan kontribusi ditampilkan di chat |
 | Task | section `## Tasks` pada work card | checklist di chat + status respons |
 | Handoff | `.workspace/handoffs/*.md` | ringkasan handoff di chat + Suggested Skills |

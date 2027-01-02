@@ -22,17 +22,17 @@ Input dari work card → pastikan `status: approved` di frontmatter. Masih `draf
 ## Step 1 — Detect Input Source
 
 ### Source A: Work Card (Project mode or user-provided path)
-1. Project: baca `.workspace/work/F-<id>.md`. Universal: gunakan work card yang ditempelkan/tersedia di percakapan. Ambil Problem, Acceptance Criteria, User Stories, Testing Decisions, dan `## Tasks` bila sudah ada.
+1. Project: baca `.workspace/work/REQ-<id>.md`. Universal: gunakan work card yang ditempelkan/tersedia di percakapan. Ambil Problem, Acceptance Criteria, User Stories, Testing Decisions, dan `## Tasks` bila sudah ada.
 2. `status: draft` → tanya user: "requirements masih draft. Lanjut breakdown atau approve dulu?"
 3. `status: approved` → Step 2
 
 ### Source B: Active Conversation (deep `ask-me` grill or direct discussion)
 1. Filter: hanya keputusan disepakati eksplisit. Ide tentatif → skip atau Further Notes
 2. Belum ada work card/requirements → tanya: "Mau buat work card dulu lewat `to-requirements`, atau langsung breakdown dari percakapan?"
-3. User pilih langsung → ekstrak problem, solution, behavior, dan alokasikan `F-<id>` bila Project mode → Step 2
+3. User pilih langsung → ekstrak problem, solution, behavior, dan alokasikan `REQ-<id>` bila Project mode → Step 2
 
 ### Source C: Split Existing Task
-1. Project: baca `.workspace/work/F-<id>.md`. Universal: gunakan task/checklist yang user berikan di percakapan. Cari task di `## Tasks` dengan deskripsi >5 baris atau scope lebar.
+1. Project: baca `.workspace/work/REQ-<id>.md`. Universal: gunakan task/checklist yang user berikan di percakapan. Cari task di `## Tasks` dengan deskripsi >5 baris atau scope lebar.
 2. Proposal: "TASK-3 terlalu besar. Pecah jadi sub-task?" User setuju → sub-task list.
 3. Skip Step 2 (ini sub-division, bukan slice baru) → Step 3 dengan format khusus split.
 4. Tidak ada task oversized → beri tahu user, stop
@@ -107,7 +107,7 @@ Setiap user setuju dependency chain → cek cycle (topological sort Kahn/DFS+bac
 
 ## Step 4 — Show Breakdown Result
 
-Project mode: tulis atau perbarui section `## Tasks` pada `.workspace/work/F-<id>.md` dan update tracker.
+Project mode: tulis atau perbarui section `## Tasks` pada `.workspace/work/REQ-<id>.md` dan update tracker.
 Universal mode: jangan membuat atau memperbarui file. Tampilkan proposal/final checklist di chat dan catat status breakdown di respons:
 
 ```text
@@ -120,7 +120,7 @@ Persistence: chat-only (Universal mode)
 ### Standard Format
 
 ```markdown
-# F-<id> — <Feature Name>
+# REQ-<id> — <Feature Name>
 
 ## Tasks
 
@@ -189,7 +189,7 @@ Hanya Project mode yang menulis atau memperbarui entry feature ID di `.workspace
 ```yaml
 tracker: local
 features:
-  - id: F-<id>
+  - id: REQ-<id>
     status: open
     source: to-requirements | ask-me | manual
     created: <YYYY-MM-DD>
@@ -207,7 +207,7 @@ ID baru → tambahkan. ID existing → update `updated` dan `task_count` saja; `
 
 ## Step 5 — Finalise and Chain
 
-- Project: beri tahu user daftar task + path work card `.workspace/work/F-<id>.md`.
+- Project: beri tahu user daftar task + path work card `.workspace/work/REQ-<id>.md`.
 - Universal: tampilkan daftar task, `Status breakdown`, `Task count`, `Eligible berikutnya`, dan `Persistence: chat-only`; tidak ada path artifact.
 - Tawarkan issue GitHub (opsional, sebelum prompt `implement`): tanya "Buat GitHub issue dari task ini? (n / fitur / pilih TASK-x,y)". Default `n`.
   - `n` atau tidak dijawab: `github-issue` tidak dibaca dan tidak dijalankan; lanjut ke cek eligible di bawah.

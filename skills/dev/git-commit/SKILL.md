@@ -118,7 +118,7 @@ Output: list untuk footer `BREAKING CHANGE: <deskripsi>`, satu baris per item.
 - Cek apakah ada referensi issue dari:
   1. Paket chain caller `implement` (`issue:` atau `F-id` yang terhubung ke issue).
   2. Nama git branch aktif: `git branch --show-current` (misal regex pattern `(?:issue-?|#)?([0-9]+)`).
-  3. Work card `.workspace/work/F-<id>.md` atau `TRACKER.md`.
+  3. Work card `.workspace/work/REQ-<id>.md` atau `TRACKER.md`.
 - Jika issue terdeteksi (misal `#123`):
   - Type `fix` → usulkan trailer `Fixes #123`.
   - Type `feat` atau lainnya → usulkan trailer `Closes #123`.

@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Implement
 
-Engine eksekusi. Input dari work card `.workspace/work/F-<id>.md` (task existing) atau hasil grill/diskusi (fitur baru).
+Engine eksekusi. Input dari work card `.workspace/work/REQ-<id>.md` (task existing) atau hasil grill/diskusi (fitur baru).
 
 ## Invocation
 
@@ -32,7 +32,7 @@ Sebelum mencari input atau mengubah state:
 ## Step 1 — Find Input (priority)
 
 1. **Konteks percakapan** — behavior jelas dari grill `ask-me` / diskusi → tulis mini-spec 2–3 baris (behavior + minimal 2 Done criteria) inline di respons, lalu langsung Step 3 (TDD), skip Step 2. Mini-spec ini menjadi `Ref`/`Done` untuk `code-review` Step 4.
-2. **Task persisted** — cari work card di path yang sudah disepakati atau `.workspace/work/F-<id>.md` jika Project mode. Ambil task eligible di `## Tasks` → `### Queue` (Depends sudah `[x]` di `### Done`).
+2. **Task persisted** — cari work card di path yang sudah disepakati atau `.workspace/work/REQ-<id>.md` jika Project mode. Ambil task eligible di `## Tasks` → `### Queue` (Depends sudah `[x]` di `### Done`).
    - ≥2 task bertanda `Parallel: yes` → jadikan kandidat batch (maks 3), lalu lakukan preflight Step 2b **sebelum** memindahkan status di Step 2. Penanda lama bukan keputusan final.
    - Jika tidak ada batch yang lolos preflight, lanjut Step 2 untuk satu task eligible dan jalankan Step 3 sequential.
 3. **Tidak ada keduanya** — tanya: "Mau langsung implement dari instruksi ini, atau breakdown dulu lewat `to-tasks`?" Dalam Universal mode, `to-tasks` menghasilkan checklist di chat dan status breakdown di respons.
@@ -135,7 +135,7 @@ Review **SETELAH semua task batch selesai** — sekali untuk seluruh diff batch.
   - Kebijakan `autonomous` ([WORKFLOW.md#execution-policy](../WORKFLOW.md#execution-policy)): langsung lanjut eksekusi task eligible berikutnya dari `### Queue` (dependency `[x]`) tanpa prompt `(y/n)` hingga antrean task habis atau terjadi [Escape Hatch](../shared/COMMON.md#escape-hatch). Setelah antrean habis atau terhenti di Escape Hatch, WAJIB berhenti di HITL (Human-in-the-Loop) gate akhir untuk persetujuan user.
   - Kebijakan default / interaktif: tanya "Selesai. Mau commit dulu atau lanjut?" (no auto-commit). Jika work card tersedia dan ada task eligible di `### Queue` (dependency `[x]`), tawarkan: "TASK-N eligible. Kerjakan? (y/n)". `y` → ulang Step 2.
 - **Harness Signal**: bila penyelesaian task memerlukan siklus review >= 2 (sempat ada perbaikan sebelum lolos review pass), analisis akar masalah dan usulkan perbaikan aturan di `AGENTS.md` atau `CODE_STYLE.md` kepada user untuk mencegah temuan berulang. DILARANG melakukan auto-edit pada `AGENTS.md` atau `CODE_STYLE.md`; seluruh perbaikan aturan wajib berupa usulan kepada user.
-- Jika Project mode dan `task_done == task_count`: tanya apakah work card `.workspace/work/F-<id>.md` perlu dihapus. Hapus hanya setelah requirement approved sudah tersalin ke SRS dan user mengonfirmasi.
+- Jika Project mode dan `task_done == task_count`: tanya apakah work card `.workspace/work/REQ-<id>.md` perlu dihapus. Hapus hanya setelah requirement approved sudah tersalin ke SRS dan user mengonfirmasi.
 
 **Review ada temuan:**
 - Task tetap `### In Progress`
@@ -190,7 +190,7 @@ Ketika seluruh task dalam antrean selesai (`task_done == task_count` di Project 
 
 ### Update Index (Project Mode)
 
-Jika task berasal dari `.workspace/work/F-<id>.md`, update `.workspace/context/TRACKER.md`: increment `task_done`, cek `task_done==task_count` → `status: done`, update `updated: <today>`. Universal mode tidak membuat index otomatis.
+Jika task berasal dari `.workspace/work/REQ-<id>.md`, update `.workspace/context/TRACKER.md`: increment `task_done`, cek `task_done==task_count` → `status: done`, update `updated: <today>`. Universal mode tidak membuat index otomatis.
 
 ### Minimal Tracking (optional)
 
@@ -199,7 +199,7 @@ Hanya jalankan dalam Project mode. Universal mode tidak membuat tracking artifac
 # TRACKER.md — execution progress; see `.workspace/context/SRS.md` for requirement lifecycle
 tracker: local
 features:
-  - id: F-<id>
+  - id: REQ-<id>
     status: done
     source: ask-me
     created: <today>
@@ -208,7 +208,7 @@ features:
     task_done: 1
 ```
 ```markdown
-# F-<id> — <Feature>
+# REQ-<id> — <Feature>
 ## Tasks
 ### Done
 - [x] TASK-1 | [AC-01] <judul> | Priority: medium | Parallel: no

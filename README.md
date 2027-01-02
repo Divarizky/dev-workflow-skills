@@ -60,7 +60,7 @@ Gunakan to-requirements untuk merumuskan fitur billing ini.
 |---|---|---|
 | **Express Lane**<br/>*(Daily Fast-Track)* | Perubahan kecil (< 50 baris), risiko rendah, non-API/auth/DB | Tanpa overhead formal `.workspace/`. Menggunakan model tier `light`, alur ringkas: `implement` → `checks.mjs` → `triage.mjs` → `code-review` (`fast-path`) → `git-commit`. Hemat token & context window secara masif. |
 | **Universal Mode**<br/>*(Default Session)* | File `.workspace/project-meta.md` belum ada atau diminta user | Chat-only output, cocok untuk repositori kecil, coding ad-hoc, script cepat, atau eksplorasi satu sesi tanpa file tracking di repositori. |
-| **Project Mode**<br/>*(Structured Project)* | File `.workspace/project-meta.md` tersedia (dibuat via `setup-workflow`) | Menyimpan context persisten di `.workspace/` (`SRS.md`, `TRACKER.md`, `ADR.md`, work cards `F-<id>.md`, gotchas). Wajib untuk `project-migration` dan fitur multi-sesi berskala besar. |
+| **Project Mode**<br/>*(Structured Project)* | File `.workspace/project-meta.md` tersedia (dibuat via `setup-workflow`) | Menyimpan context persisten di `.workspace/` (`SRS.md`, `TRACKER.md`, `ADR.md`, work cards `REQ-<id>.md`, gotchas). Wajib untuk `project-migration` dan fitur multi-sesi berskala besar. |
 
 ---
 

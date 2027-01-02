@@ -27,7 +27,7 @@ Dokumen Project wajib diawali frontmatter berikut agar `status` dan sesi berikut
 
 ```yaml
 ---
-feature: F-<id> | none
+feature: REQ-<id> | none
 task: TASK-<id> | none
 phase: <requirements | tasks | implement | review | commit | diagnosis | prototype>
 next_skill: <salah satu Suggested Skills>

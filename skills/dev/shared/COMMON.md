@@ -87,17 +87,17 @@ Gunakan sumber sesuai jenis informasinya, dengan urutan resolusi context berikut
 5. **ADR.md** (`.workspace/context/ADR.md`) — constraint dan keputusan arsitektur final; jangan ubah tanpa alasan eksplisit.
 6. **Stack docs conditional (`SECURITY.md`, `CODE_STYLE.md`, `DATABASE.md`, `API.md`)** — aturan proteksi, style, data model, dan endpoint contract; baca hanya jika relevan dengan tugas.
 7. **File project dan Git** — fakta aktual tentang kode, perubahan, dan struktur.
-8. **Artifact workflow** — status requirements, task (`work/F-<id>.md`), tracker (`TRACKER.md`), handoff, dan keputusan yang sudah dipersist.
+8. **Artifact workflow** — status requirements, task (`work/REQ-<id>.md`), tracker (`TRACKER.md`), handoff, dan keputusan yang sudah dipersist.
 
 ### Protocol Missing Stack Docs
 
 Jika suatu stack doc belum ada (`has_<doc>: false` atau file tidak ditemukan di `.workspace/context/`), agent wajib menerapkan protokol ini:
 - **Jangan mengarang atau mengasumsikan keberadaan infrastruktur/konvensi**. Larang klaim "existing database model" atau "existing API pattern".
-- **Proposal di Work Card**: Kebutuhan stack baru dicatat sebagai `Proposed: <nama> — <detail/kontrak>` di dalam section `Implementation Decisions → Open` pada work card `F-<id>.md`.
+- **Proposal di Work Card**: Kebutuhan stack baru dicatat sebagai `Proposed: <nama> — <detail/kontrak>` di dalam section `Implementation Decisions → Open` pada work card `REQ-<id>.md`.
 - **to-requirements**: Wajib menyertakan minimal 1 Acceptance Criteria bootstrap (misal: migrasi skema berhasil, endpoint base terpasang, aturan auth/env aktif). Saat requirement di-approve, `to-requirements` membuat file doc terkait dari skeleton template, mengisinya HANYA dengan item yang di-approve, dan memperbarui flag di `project-meta.md` menjadi `true`.
 - **to-tasks**: Slice pertama wajib berupa vertical slice bootstrap yang menembus layer baru tersebut (bukan sekadar UI tanpa data).
 - **implement**: Periksa kode nyata terlebih dahulu; jika infrastruktur belum ada, bangun melalui alur resmi (misal migration runner); dilarang hardcode kredensial atau mereset database. Setelah review pass, sinkronkan perubahan aktual ke file stack doc (hanya section `<!-- auto -->`).
-- **Aturan Source**: setiap bullet faktual (klaim tentang kode: path, perintah, versi, konfigurasi, perilaku) di section `<!-- auto -->` pada stack docs wajib mencantumkan `Source: <path relatif dari work_root>` yang benar-benar ada dan diverifikasi isinya. Bullet panduan umum (praktik, larangan, checklist) tidak memakai `Source:` dan ditempatkan di section tanpa marker `<!-- auto -->`. Bullet campuran (panduan yang memuat klaim tentang kode) diperlakukan sebagai faktual dan wajib `Source:`. Klaim faktual tanpa Source yang terverifikasi dilarang — tulis sebagai `Proposed:` di work card, bukan sebagai fakta di stack doc. Pengecualian: item yang sudah approved tapi belum dibangun (lazy generation `to-requirements`) memakai `Source: .workspace/work/F-<id>.md (planned)`; `implement` menggantinya dengan path kode nyata setelah review pass.
+- **Aturan Source**: setiap bullet faktual (klaim tentang kode: path, perintah, versi, konfigurasi, perilaku) di section `<!-- auto -->` pada stack docs wajib mencantumkan `Source: <path relatif dari work_root>` yang benar-benar ada dan diverifikasi isinya. Bullet panduan umum (praktik, larangan, checklist) tidak memakai `Source:` dan ditempatkan di section tanpa marker `<!-- auto -->`. Bullet campuran (panduan yang memuat klaim tentang kode) diperlakukan sebagai faktual dan wajib `Source:`. Klaim faktual tanpa Source yang terverifikasi dilarang — tulis sebagai `Proposed:` di work card, bukan sebagai fakta di stack doc. Pengecualian: item yang sudah approved tapi belum dibangun (lazy generation `to-requirements`) memakai `Source: .workspace/work/REQ-<id>.md (planned)`; `implement` menggantinya dengan path kode nyata setelah review pass.
 - **Universal mode**: Karena Universal mode tidak menulis file, usulkan kontrak/model di chat dan sarankan `setup-workflow` jika user membutuhkan persistence dokumen antar sesi.
 
 Aturan baca:
